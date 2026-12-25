@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stockroom | AI Connect demonstration</title>
+<link rel="stylesheet" href="./style.css"></head>
+<body>
+<header><div class="brand">STOCKROOM <span> / Demo</span></div><span class="status">Fictional inventory • CAD</span></header>
+<main><section class="intro"><p class="eyebrow">Inventory intelligence</p><h1>Find the right equipment.<br>Know what's in stock.</h1><p>Explore a sample catalog and ask AI Connect questions grounded in read-only inventory tools.</p></section>
+<section class="metrics" aria-label="Inventory snapshot"><article><small>Catalog items</small><strong id="total">—</strong></article><article><small>Low stock (≤ 3)</small><strong id="low">—</strong></article><article><small>Out of stock</small><strong id="out">—</strong></article></section>
+<div class="layout"><section class="panel"><h2>Catalog</h2><label for="search">Search products</label><input id="search" placeholder="e.g. USB hub"><label class="check"><input id="available" type="checkbox"> In stock only</label><p id="count" aria-live="polite"></p><div id="items" class="items"></div></section>
+<section class="panel assistant"><h2>Ask the inventory assistant</h2><p class="muted">AI Connect uses the visitor's connected AI account. Demo data is fictional. No provider API key belongs in this repository.</p>
+<p id="sdk-status" role="status">Loading AI Connect…</p>
+<aiconnect-chat variant="inline" title="Stockroom assistant" intro="Ask about prices, availability or low stock." system="You answer only about this fictional inventory. Always call the inventory tools before quoting prices or stock. Prices are CAD cents; format them as CAD dollars. Never invent inventory or claim to reserve, purchase or modify an item. Explain when no item matches." suggestions='["Which items are low on stock?","Find in-stock accessories under CAD $60","How much is the portable monitor?"]' tool-labels='{"search_inventory":"Searching inventory","inventory_summary":"Checking low stock"}'></aiconnect-chat>
+<details><summary>Inspect the tools without an AI account</summary><label for="tool">Tool</label><select id="tool"><option value="search_inventory">Search inventory</option><option value="inventory_summary">Low-stock summary</option></select><label for="arguments">JSON arguments</label><textarea id="arguments" rows="5">{"inStockOnly":true}</textarea><button id="run-tool">Run read-only tool</button><pre id="result" aria-live="polite"></pre></details></section></div>
+</main><footer>Independent portfolio demonstration · Not affiliated with TensorPass · No real customer data</footer>
+<script type="module" src="./app.mjs"></script></body></html>
